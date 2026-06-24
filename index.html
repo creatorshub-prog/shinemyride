@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shine My Ride 757 | Mobile Car Detailing – Hampton Roads, VA</title>
+<meta name="description" content="Premium mobile car detailing in Virginia Beach, Norfolk, Chesapeake & Hampton Roads. Ceramic coatings, interior & exterior packages. We come to you.">
+<style>
+  /* ─── TOKENS ─────────────────────────────────────────────────── */
+  :root {
+    --black:   #0a0a0a;
+    --dark:    #111214;
+    --mid:     #1c1e22;
+    --border:  #2a2d33;
+    --gold:    #c9a84c;
+    --gold2:   #f0c060;
+    --white:   #f5f5f3;
+    --muted:   #888a90;
+    --radius:  6px;
+    --ff-head: 'Bebas Neue', 'Arial Narrow', Arial, sans-serif;
+    --ff-body: 'Inter', system-ui, sans-serif;
+    --transition: 0.22s ease;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  /* ─── RESET ──────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: var(--ff-body); font-size: 16px; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ul { list-style: none; }
+
+  /* ─── TYPOGRAPHY ─────────────────────────────────────────────── */
+  h1,h2,h3,h4 { font-family: var(--ff-head); letter-spacing: .04em; line-height: 1; }
+  h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
+  h2 { font-size: clamp(2rem, 5vw, 3.8rem); }
+  h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+
+  /* ─── UTILITIES ──────────────────────────────────────────────── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .gold { color: var(--gold); }
+  .tag {
+    display: inline-block; font-size: .7rem; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+    border: 1px solid var(--gold); padding: 3px 10px; border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; font-size: .9rem; font-weight: 600;
+    border-radius: var(--radius); cursor: pointer; border: none;
+    transition: var(--transition); text-transform: uppercase; letter-spacing: .06em;
+  }
+  .btn-gold { background: var(--gold); color: var(--black); }
+  .btn-gold:hover { background: var(--gold2); }
+  .btn-outline { background: transparent; color: var(--white); border: 1.5px solid var(--border); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── NAV ────────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--ff-head); font-size: 1.5rem; letter-spacing: .08em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: .82rem; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted); transition: var(--transition);
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); }
+  .nav-cta { display: flex; gap: 12px; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+  /* ─── PAGE SYSTEM ────────────────────────────────────────────── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── HERO ───────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh; padding-top: 64px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--dark);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,.09), transparent),
+      linear-gradient(180deg, rgba(0,0,0,0) 60%, var(--black) 100%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 48px; min-height: calc(100vh - 64px);
+    padding: 80px 0;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+  .hero-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .hero-eyebrow span { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .hero-sub {
+    margin: 24px 0 36px; font-size: 1.1rem; color: var(--muted); max-width: 440px; line-height: 1.7;
+  }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 48px; padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num { font-family: var(--ff-head); font-size: 2.4rem; color: var(--gold); letter-spacing: .04em; }
+  .stat-label { font-size: .75rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
+  .hero-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .hero-img-wrap {
+    width: 100%; aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border); position: relative;
+  }
+  .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: rgba(10,10,10,.9); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .hero-badge .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+  .hero-badge .rating { font-size: .78rem; color: var(--muted); }
+  .hero-badge strong { display: block; font-size: 1rem; }
+
+  /* ─── MARQUEE ────────────────────────────────────────────────── */
+  .marquee-bar {
+    background: var(--gold); padding: 12px 0; overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner { display: inline-flex; animation: marquee 22s linear infinite; }
+  .marquee-inner span {
+    font-family: var(--ff-head); font-size: 1rem; letter-spacing: .1em;
+    color: var(--black); padding: 0 32px;
+  }
+  .marquee-inner span::after { content: '·'; margin-left: 32px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── SECTION SHARED ─────────────────────────────────────────── */
+  section { padding: 100px 0; }
+  .section-head { text-align: center; margin-bottom: 64px; }
+  .section-head p { color: var(--muted); max-width: 520px; margin: 16px auto 0; }
+
+  /* ─── SERVICES GRID ──────────────────────────────────────────── */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .service-card {
+    background: var(--mid); padding: 40px 32px;
+    border: 1px solid var(--border); transition: var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: var(--transition);
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: #1e2025; }
+  .service-icon { font-size: 2.4rem; margin-bottom: 20px; }
+  .service-card h3 { margin-bottom: 12px; font-size: 1.5rem; }
+  .service-card p { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-bottom: 24px; }
+  .service-card .price-tag {
+    font-family: var(--ff-head); font-size: 1.6rem; color: var(--gold); letter-spacing: .04em;
+  }
+  .service-number {
+    position: absolute; top: 20px; right: 24px;
+    font-family: var(--ff-head); font-size: 4rem; color: rgba(201,168,76,.08);
+    letter-spacing: .02em; line-height: 1;
+  }
+
+  /* ─── PRICING ────────────────────────────────────────────────── */
+  .pricing-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+  .tab-btn {
+    padding: 10px 24px; font-size: .82rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; cursor: pointer; border: 1.5px solid var(--border);
+    background: transparent; color: var(--muted); border-radius: var(--radius);
+    transition: var(--transition);
+  }
+  .tab-btn.active, .tab-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,.06); }
+  .pricing-panel { display: none; }
+  .pricing-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .price-card {
+    background: var(--mid); border: 1px solid var(--border); border-radius: 10px;
+    padding: 36px 28px; position: relative; transition: var(--transition);
+  }
+  .price-card.featured {
+    border-color: var(--gold); background: linear-gradient(135deg, #1c1e22, #1a1c1f);
+  }
+  .price-card.featured::before {
+    content: 'MOST POPULAR'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--black); font-size: .65rem; font-weight: 700;
+    letter-spacing: .12em; padding: 4px 14px; border-radius: 0 0 6px 6px;
+  }
+  .price-tier { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .price-name { font-family: var(--ff-head); font-size: 1.8rem; margin-bottom: 8px; }
+  .price-range { font-size: 1.6rem; font-family: var(--ff-head); color: var(--gold); margin-bottom: 24px; }
+  .price-range small { font-family: var(--ff-body); font-size: .7rem; color: var(--muted); }
+  .price-features { border-top: 1px solid var(--border); padding-top: 24px; }
+  .price-features li { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--muted); padding: 7px 0; }
+  .price-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+  .price-card .btn { width: 100%; justify-content: center; margin-top: 28px; }
+
+  /* ─── HOW IT WORKS ───────────────────────────────────────────── */
+  .how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .how-step { background: var(--mid); padding: 48px 36px; text-align: center; }
+  .step-num { font-family: var(--ff-head); font-size: 5rem; color: rgba(201,168,76,.15); line-height: 1; margin-bottom: 16px; }
+  .how-step h3 { margin-bottom: 12px; }
+  .how-step p { color: var(--muted); font-size: .9rem; }
+
+  /* ─── REVIEWS ────────────────────────────────────────────────── */
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .review-card { background: var(--mid); border: 1px solid var(--border); border-radius: 10px; padding: 32px 28px; }
+  .review-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 16px; }
+  .review-text { color: #ccc; font-size: .92rem; line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--black); font-size: .9rem; flex-shrink: 0; }
+  .review-name { font-weight: 600; font-size: .9rem; }
+  .review-via { font-size: .75rem; color: var(--muted); }
+
+  /* ─── AREAS ──────────────────────────────────────────────────── */
+  .areas-section { background: var(--dark); }
+  .areas-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  .area-pill {
+    background: var(--mid); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 20px; text-align: center; font-size: .88rem; font-weight: 500;
+    transition: var(--transition); cursor: default;
+  }
+  .area-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── ABOUT PAGE ─────────────────────────────────────────────── */
+  .about-hero { padding: 160px 0 100px; background: var(--dark); text-align: center; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-img { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4/3; background: var(--mid); }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
+  .value-card { background: var(--mid); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; }
+  .value-icon { font-size: 2rem; margin-bottom: 12px; }
+  .value-card h4 { font-family: var(--ff-head); font-size: 1.2rem; margin-bottom: 8px; }
+  .value-card p { color: var(--muted); font-size: .88rem; }
+
+  /* ─── CONTACT PAGE ───────────────────────────────────────────── */
+  .contact-hero { padding: 160px 0 80px; background: var(--dark); text-align: center; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; }
+  .contact-info h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .contact-info p { color: var(--muted); font-size: .9rem; margin-bottom: 32px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+  .contact-icon { width: 44px; height: 44px; background: rgba(201,168,76,.12); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .contact-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .contact-val { font-weight: 600; font-size: .95rem; margin-top: 4px; }
+  .contact-val a { color: var(--white); transition: var(--transition); }
+  .contact-val a:hover { color: var(--gold); }
+
+  /* Form */
+  .contact-form { background: var(--mid); border: 1px solid var(--border); border-radius: 10px; padding: 40px 36px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: var(--dark); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 12px 16px; color: var(--white);
+    font-family: var(--ff-body); font-size: .92rem; outline: none;
+    transition: var(--transition);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--dark); }
+  .form-success { display: none; text-align: center; padding: 40px; }
+  .form-success .check { font-size: 3rem; margin-bottom: 16px; }
+
+  /* ─── FOOTER ─────────────────────────────────────────────────── */
+  footer { background: var(--dark); border-top: 1px solid var(--border); padding: 64px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand p { color: var(--muted); font-size: .88rem; margin: 16px 0 24px; max-width: 260px; }
+  .footer-col h5 { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { font-size: .88rem; color: var(--muted); transition: var(--transition); }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: .8rem; color: var(--muted); }
+
+  /* ─── FLOATING BOOK BTN ──────────────────────────────────────── */
+  .float-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 99;
+    background: var(--gold); color: var(--black); font-weight: 700; font-size: .82rem;
+    letter-spacing: .08em; text-transform: uppercase; padding: 14px 24px;
+    border-radius: 999px; box-shadow: 0 8px 32px rgba(201,168,76,.35);
+    transition: var(--transition); cursor: pointer; border: none;
+  }
+  .float-btn:hover { background: var(--gold2); transform: translateY(-2px); }
+
+  /* ─── MOBILE NAV ─────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hamburger { display: flex; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: fixed;
+      top: 64px; left: 0; right: 0; background: var(--dark);
+      border-bottom: 1px solid var(--border); padding: 24px 32px; gap: 20px;
+    }
+    .nav-cta.open { display: flex; flex-direction: column; gap: 10px; padding: 0 32px 24px; position: fixed; top: auto; background: var(--dark); left: 0; right: 0; }
+    .hero-grid { grid-template-columns: 1fr; padding: 60px 0; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pricing-panel.active { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .areas-grid { grid-template-columns: repeat(2,1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img { display: none; }
+    .about-values { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">SHINE<span>MY</span>RIDE <span style="color:var(--muted);font-size:.8em">757</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a href="#" onclick="showPage('about')" id="nav-about">About</a>
+    <a href="#" onclick="showPage('home'); scrollTo('#pricing')">Pricing</a>
+    <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+  </div>
+  <div class="nav-cta" id="navCta">
+    <a href="tel:7572891386" class="btn btn-outline">📞 757-289-1386</a>
+    <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-gold">Book Now</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ HOME PAGE ══════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <div class="dot"></div>
+            <span>Hampton Roads' #1 Mobile Detailer</span>
+          </div>
+          <h1>WE BRING THE <span class="gold">SHINE</span> TO YOU</h1>
+          <p class="hero-sub">Professional mobile car detailing at your home, office, or apartment — serving Virginia Beach, Norfolk, Chesapeake & all of Hampton Roads.</p>
+          <div class="hero-btns">
+            <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-gold">Book Online →</a>
+            <a href="tel:7572891386" class="btn btn-outline">Call 757-289-1386</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">4.9★</div>
+              <div class="stat-label">Google Rating</div>
+            </div>
+            <div>
+              <div class="stat-num">200+</div>
+              <div class="stat-label">5-Star Reviews</div>
+            </div>
+            <div>
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Satisfaction Guarantee</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img src="https://images.squarespace-cdn.com/content/63827f20e31f522de764bd39/b0d4109a-c662-4a29-8ab8-503d02a3132d/1000006112.png?content-type=image%2Fpng" alt="Professional car detailing by Shine My Ride 757" onerror="this.src='https://placehold.co/800x600/111214/c9a84c?text=SHINE+MY+RIDE+757'">
+            <div class="hero-badge">
+              <div>
+                <div class="stars">★★★★★</div>
+                <strong>4.9 / 5.0</strong>
+                <div class="rating">200+ Google Reviews</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-inner">
+      <span>VIRGINIA BEACH</span><span>NORFOLK</span><span>CHESAPEAKE</span>
+      <span>HAMPTON</span><span>NEWPORT NEWS</span><span>PORTSMOUTH</span>
+      <span>OUTER BANKS</span><span>SUFFOLK</span>
+      <span>VIRGINIA BEACH</span><span>NORFOLK</span><span>CHESAPEAKE</span>
+      <span>HAMPTON</span><span>NEWPORT NEWS</span><span>PORTSMOUTH</span>
+      <span>OUTER BANKS</span><span>SUFFOLK</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Our Services</div>
+        <h2>WHAT WE <span class="gold">DETAIL</span></h2>
+        <p>From quick refreshes to full ceramic coatings — we handle every vehicle type, every job size.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-number">01</div>
+          <div class="service-icon">🚗</div>
+          <h3>FULL SERVICE DETAIL</h3>
+          <p>Complete transformation inside and out. Every surface cleaned, polished, and protected to showroom condition.</p>
+          <div class="price-tag">FROM $175</div>
+        </div>
+        <div class="service-card">
+          <div class="service-number">02</div>
+          <div class="service-icon">🪑</div>
+          <h3>INTERIOR DETAIL</h3>
+          <p>Deep vacuum, shampoo, leather conditioning, stain removal, odor neutralization. A fresh cabin every time.</p>
+          <div class="price-tag">FROM $125</div>
+        </div>
+        <div class="service-card">
+          <div class="service-number">03</div>
+          <div class="service-icon">✨</div>
+          <h3>EXTERIOR DETAIL</h3>
+          <p>Hand wash, clay bar, machine polish, premium wax or sealant. Your paint restored and protected.</p>
+          <div class="price-tag">FROM $75</div>
+        </div>
+        <div class="service-card">
+          <div class="service-number">04</div>
+          <div class="service-icon">🛡️</div>
+          <h3>CERAMIC COATING</h3>
+          <p>Long-lasting paint protection with hydrophobic finish. Packages from 3-year to 7-year coverage.</p>
+          <div class="price-tag">FROM $750</div>
+        </div>
+        <div class="service-card">
+          <div class="service-number">05</div>
+          <div class="service-icon">⛵</div>
+          <h3>MARINE & BOAT</h3>
+          <p>Full hull detailing, teak treatment, interior cabin cleaning, marine ceramic coating. Custom quotes.</p>
+          <div class="price-tag">CALL FOR QUOTE</div>
+        </div>
+        <div class="service-card">
+          <div class="service-number">06</div>
+          <div class="service-icon">🚐</div>
+          <h3>FLEET & COMMERCIAL</h3>
+          <p>Volume pricing for businesses and dealerships. Recurring plans, on-lot service, 24–48hr turnaround.</p>
+          <div class="price-tag">CALL FOR QUOTE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="background:var(--dark)">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Process</div>
+        <h2>HOW IT <span class="gold">WORKS</span></h2>
+        <p>Three simple steps. No dragging your car anywhere. We come to you.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="step-num">01</div>
+          <h3>BOOK ONLINE</h3>
+          <p>Pick your package and preferred date. Takes under 3 minutes. No calls required.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">02</div>
+          <h3>WE ARRIVE</h3>
+          <p>A fully equipped crew shows up with their own water and power. You don't need to provide anything.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">03</div>
+          <h3>ENJOY THE SHINE</h3>
+          <p>Your vehicle looks showroom-ready. We send progress updates throughout. Payment only after completion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Pricing</div>
+        <h2>TRANSPARENT <span class="gold">PRICING</span></h2>
+        <p>No hidden fees. No surprises. Pick your package and book directly online.</p>
+      </div>
+      <div class="pricing-tabs">
+        <button class="tab-btn active" onclick="switchTab('full')">Full Detail</button>
+        <button class="tab-btn" onclick="switchTab('interior')">Interior</button>
+        <button class="tab-btn" onclick="switchTab('exterior')">Exterior</button>
+        <button class="tab-btn" onclick="switchTab('ceramic')">Ceramic Coating</button>
+      </div>
+
+      <!-- Full Detail -->
+      <div class="pricing-panel active" id="tab-full">
+        <div class="price-card">
+          <div class="price-tier">Silver</div>
+          <div class="price-name">FULL DETAIL</div>
+          <div class="price-range">$175–$325 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Exterior Wash & Decontamination</li>
+            <li>Interior Vacuum & Wipe Down</li>
+            <li>Tire & Wheel Cleaning</li>
+            <li>Glass Cleaning (in/out)</li>
+            <li>Basic Wax Protection</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-outline">Book Silver →</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-tier">Gold</div>
+          <div class="price-name">FULL DETAIL</div>
+          <div class="price-range">$450–$675 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Everything in Silver</li>
+            <li>Clay Bar Treatment</li>
+            <li>Carpet & Upholstery Shampooing</li>
+            <li>Leather Conditioning</li>
+            <li>Premium Sealant (3–6 month)</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-gold">Book Gold →</a>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Platinum</div>
+          <div class="price-name">FULL DETAIL</div>
+          <div class="price-range">$700–$1,000 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Everything in Gold</li>
+            <li>Machine Polish (Paint Correction)</li>
+            <li>Stain Guard Protection</li>
+            <li>Ozone Odor Neutralization</li>
+            <li>Premium Ceramic Spray Coating</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-outline">Book Platinum →</a>
+        </div>
+      </div>
+
+      <!-- Interior -->
+      <div class="pricing-panel" id="tab-interior">
+        <div class="price-card">
+          <div class="price-tier">Silver</div>
+          <div class="price-name">INTERIOR</div>
+          <div class="price-range">$125–$175 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Deep Vacuum</li>
+            <li>Dust & Wipe All Surfaces</li>
+            <li>Clean Door Jambs</li>
+            <li>Interior Glass Cleaning</li>
+            <li>Basic Dressing Application</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-outline">Book Silver →</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-tier">Gold</div>
+          <div class="price-name">INTERIOR</div>
+          <div class="price-range">$300–$475 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Everything in Silver</li>
+            <li>Deep Vacuum & Steam Clean</li>
+            <li>Shampoo Seats & Carpets</li>
+            <li>Stain & Odor Removal</li>
+            <li>UV Protectant Applied</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-gold">Book Gold →</a>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Platinum</div>
+          <div class="price-name">INTERIOR</div>
+          <div class="price-range">$500–$600 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Everything in Gold</li>
+            <li>Leather Conditioning</li>
+            <li>Full Pet Hair Removal</li>
+            <li>Ozone Odor Neutralization</li>
+            <li>Stain Guard Protection</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-outline">Book Platinum →</a>
+        </div>
+      </div>
+
+      <!-- Exterior -->
+      <div class="pricing-panel" id="tab-exterior">
+        <div class="price-card">
+          <div class="price-tier">Silver</div>
+          <div class="price-name">EXTERIOR</div>
+          <div class="price-range">$75–$150 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Hand Wash & Dry</li>
+            <li>Wheel & Tire Cleaning</li>
+            <li>Exterior Glass Cleaning</li>
+            <li>Basic Trim Dressing</li>
+            <li>Spray Wax</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-outline">Book Silver →</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-tier">Gold</div>
+          <div class="price-name">EXTERIOR</div>
+          <div class="price-range">$200–$350 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Everything in Silver</li>
+            <li>Clay Bar Treatment</li>
+            <li>Machine Polish (Light)</li>
+            <li>Premium Sealant Application</li>
+            <li>Wheel Well Cleaning</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-gold">Book Gold →</a>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Platinum</div>
+          <div class="price-name">EXTERIOR</div>
+          <div class="price-range">$400–$500 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Everything in Gold</li>
+            <li>Full Paint Correction</li>
+            <li>Engine Bay Detail</li>
+            <li>Headlight Restoration</li>
+            <li>Ceramic Spray Coating</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-outline">Book Platinum →</a>
+        </div>
+      </div>
+
+      <!-- Ceramic -->
+      <div class="pricing-panel" id="tab-ceramic">
+        <div class="price-card">
+          <div class="price-tier">Stage 1</div>
+          <div class="price-name">CERAMIC COATING</div>
+          <div class="price-range">$750–$1,400 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>1-Step Polish (Light Correction)</li>
+            <li>Professional Ceramic Coating</li>
+            <li>3-Year Protection</li>
+            <li>Hydrophobic Finish</li>
+            <li>UV & Chemical Resistant</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-outline">Book Stage 1 →</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-tier">Stage 2</div>
+          <div class="price-name">CERAMIC COATING</div>
+          <div class="price-range">$1,200–$2,000 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Everything in Stage 1</li>
+            <li>2-Step Paint Correction</li>
+            <li>Remove 85–90% of Swirls</li>
+            <li>5-Year Protection</li>
+            <li>Show Car Finish</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-gold">Book Stage 2 →</a>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Stage 3</div>
+          <div class="price-name">CERAMIC COATING</div>
+          <div class="price-range">$1,800–$3,000 <small>/ vehicle</small></div>
+          <ul class="price-features">
+            <li>Everything in Stage 2</li>
+            <li>3-Step Paint Correction</li>
+            <li>Remove 95%+ of Swirls</li>
+            <li>7-Year Protection</li>
+            <li>Concours Level Finish</li>
+          </ul>
+          <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-outline">Book Stage 3 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section style="background:var(--dark)">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Reviews</div>
+        <h2>WHAT CUSTOMERS <span class="gold">SAY</span></h2>
+        <p>4.9 stars across 200+ verified Google reviews — Hampton Roads' most trusted mobile detailer.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Absolutely incredible service. They came right to my driveway and my car looks brand new. The interior shampoo removed a stain I thought was permanent."</p>
+          <div class="review-author">
+            <div class="review-avatar">S</div>
+            <div>
+              <div class="review-name">Sarah M.</div>
+              <div class="review-via">Google Review · Virginia Beach</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Used them for a full detail before selling my truck. Got $2,000 more than I expected. Worth every single penny. Professional, fast, and thorough."</p>
+          <div class="review-author">
+            <div class="review-avatar">M</div>
+            <div>
+              <div class="review-name">Mike D.</div>
+              <div class="review-via">Google Review · Norfolk</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"As a military spouse with three kids, I never have time to take my car anywhere. They came to my apartment complex while I worked. Game changer."</p>
+          <div class="review-author">
+            <div class="review-avatar">J</div>
+            <div>
+              <div class="review-name">Jennifer L.</div>
+              <div class="review-via">Google Review · Chesapeake</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREAS -->
+  <section class="areas-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="tag">Service Area</div>
+        <h2>WE COVER ALL OF <span class="gold">HAMPTON ROADS</span></h2>
+        <p>Wherever you are, we come to you. No need to drop your car off anywhere.</p>
+      </div>
+      <div class="areas-grid">
+        <div class="area-pill">Virginia Beach</div>
+        <div class="area-pill">Norfolk</div>
+        <div class="area-pill">Chesapeake</div>
+        <div class="area-pill">Portsmouth</div>
+        <div class="area-pill">Hampton</div>
+        <div class="area-pill">Newport News</div>
+        <div class="area-pill">Suffolk</div>
+        <div class="area-pill">Outer Banks (OBX)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section style="background:var(--gold);padding:80px 0;">
+    <div class="container" style="text-align:center;">
+      <h2 style="color:var(--black);">READY TO SHINE?</h2>
+      <p style="color:rgba(0,0,0,.6);margin:16px auto 36px;max-width:480px;">Book online in under 3 minutes. We bring everything — water, power, products. You just stay put.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn" style="background:var(--black);color:var(--white);">Book Online →</a>
+        <a href="tel:7572891386" class="btn" style="background:transparent;border:2px solid var(--black);color:var(--black);">Call 757-289-1386</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ═══ ABOUT PAGE ══════════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+
+  <div class="about-hero">
+    <div class="container">
+      <div class="tag">Our Story</div>
+      <h1>BUILT ON <span class="gold">PRIDE</span><br>DRIVEN BY RESULTS</h1>
+      <p style="color:var(--muted);max-width:540px;margin:20px auto 0;font-size:1.05rem;">Shine My Ride 757 started with a simple idea: Hampton Roads deserves a detailing service that actually shows up, does the job right, and treats every car like it's their own.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="https://images.squarespace-cdn.com/content/63827f20e31f522de764bd39/0b7bdc28-f06d-45d4-8142-64fa93baae22/1000006111.jpg?content-type=image%2Fjpeg" alt="Shine My Ride 757 team detailing a car" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <div class="tag">Who We Are</div>
+          <h2>HAMPTON ROADS <span class="gold">LOCAL</span></h2>
+          <p style="color:var(--muted);margin:20px 0;line-height:1.8;">We're a locally owned mobile detailing company proudly rooted in coastal Virginia. We understand the unique challenges this environment throws at your vehicle — salt air, beach sand, humid summers — and we know exactly how to fight back.</p>
+          <p style="color:var(--muted);margin-bottom:20px;line-height:1.8;">Every technician is hand-picked, background-checked, and trained to our standard. We use only professional-grade, eco-friendly products. And we don't consider a job done until it's genuinely perfect.</p>
+          <p style="color:var(--muted);line-height:1.8;">That's why we've built a 4.9-star reputation across 200+ Google reviews — and why military families, dealerships, and everyday Hampton Roads drivers keep coming back.</p>
+        </div>
+      </div>
+
+      <div class="about-values">
+        <div class="value-card">
+          <div class="value-icon">🚗</div>
+          <h4>FULLY MOBILE</h4>
+          <p style="color:var(--muted);">We bring our own water and power. Home, office, apartment — we come to wherever your car is parked.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌿</div>
+          <h4>ECO-FRIENDLY</h4>
+          <p style="color:var(--muted);">Biodegradable, professional-grade products. Safe for your car, your family, pets, and the environment.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🛡️</div>
+          <h4>100% GUARANTEED</h4>
+          <p style="color:var(--muted);">Not happy? We come back and fix it or we refund you. No questions, no hassle.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⭐</div>
+          <h4>HAND-PICKED PROS</h4>
+          <p style="color:var(--muted);">Every technician is trained and background-checked. We don't just hire anyone — your car deserves the best.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--dark);text-align:center;">
+    <div class="container">
+      <h2>LET'S MAKE YOUR <span class="gold">CAR SHINE</span></h2>
+      <p style="color:var(--muted);margin:16px auto 36px;max-width:440px;">Book in minutes. We handle everything else.</p>
+      <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-gold">Book Online →</a>
+    </div>
+  </section>
+
+</div><!-- /page-about -->
+
+<!-- ═══ CONTACT PAGE ════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <div class="contact-hero">
+    <div class="container">
+      <div class="tag">Get In Touch</div>
+      <h1>CONTACT <span class="gold">US</span></h1>
+      <p style="color:var(--muted);max-width:480px;margin:16px auto 0;">Have a question, need a custom quote, or want to chat about fleet services? We're here.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>REACH OUT <span class="gold">ANYTIME</span></h3>
+          <p>We respond fast. Most questions answered within an hour during business hours.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone / Text</div>
+              <div class="contact-val"><a href="tel:7572891386">(757) 289-1386</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val"><a href="mailto:shinemyride757@gmail.com">shinemyride757@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Service Area</div>
+              <div class="contact-val">Virginia Beach, VA 23451<br><span style="color:var(--muted);font-size:.85rem;">& all of Hampton Roads</span></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <div class="contact-label">Hours</div>
+              <div class="contact-val">Mon–Sat: 8am – 6pm<br><span style="color:var(--muted);font-size:.85rem;">Sunday: By Appointment</span></div>
+            </div>
+          </div>
+
+          <div style="margin-top:40px;">
+            <a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank" class="btn btn-gold" style="width:100%;justify-content:center;">Book Online Now →</a>
+          </div>
+        </div>
+
+        <div class="contact-form" id="contactFormWrap">
+          <h3 style="font-family:var(--ff-head);font-size:1.8rem;margin-bottom:8px;">SEND A <span class="gold">MESSAGE</span></h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-bottom:28px;">We'll get back to you within a few hours.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="fname" placeholder="John">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lname" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="(757) 000-0000">
+          </div>
+          <div class="form-group">
+            <label>Service Interested In</label>
+            <select id="service">
+              <option value="">Select a service…</option>
+              <option>Full Service Detail</option>
+              <option>Interior Detail</option>
+              <option>Exterior Detail</option>
+              <option>Ceramic Coating</option>
+              <option>Marine / Boat</option>
+              <option>Fleet / Commercial</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="message" placeholder="Tell us about your vehicle and what you need…"></textarea>
+          </div>
+          <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="submitForm()">Send Message →</button>
+
+          <div class="form-success" id="formSuccess">
+            <div class="check">✅</div>
+            <h3 style="font-family:var(--ff-head);font-size:2rem;margin-bottom:8px;">MESSAGE SENT!</h3>
+            <p style="color:var(--muted);">We'll get back to you within a few hours. You can also text us directly at (757) 289-1386.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-contact -->
+
+<!-- ═══ FOOTER (shown on all pages) ══════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.8rem;">SHINE<span class="gold">MY</span>RIDE <span style="color:var(--muted);font-size:.6em">757</span></div>
+        <p>Hampton Roads' #1 rated mobile car detailing service. We bring the shine directly to you — home, office, or apartment.</p>
+        <div style="display:flex;gap:12px;">
+          <a href="tel:7572891386" class="btn btn-gold" style="padding:10px 20px;font-size:.8rem;">📞 Call</a>
+          <a href="sms:+17572891386" class="btn btn-outline" style="padding:10px 20px;font-size:.8rem;">💬 Text</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('home');scrollTo('#pricing')">Full Detail</a></li>
+          <li><a href="#" onclick="showPage('home');scrollTo('#pricing')">Interior Detail</a></li>
+          <li><a href="#" onclick="showPage('home');scrollTo('#pricing')">Exterior Detail</a></li>
+          <li><a href="#" onclick="showPage('home');scrollTo('#pricing')">Ceramic Coating</a></li>
+          <li><a href="#" onclick="showPage('home');scrollTo('#pricing')">Marine & Boat</a></li>
+          <li><a href="#" onclick="showPage('home');scrollTo('#pricing')">Fleet Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Areas</h5>
+        <ul>
+          <li><a href="#">Virginia Beach</a></li>
+          <li><a href="#">Norfolk</a></li>
+          <li><a href="#">Chesapeake</a></li>
+          <li><a href="#">Portsmouth</a></li>
+          <li><a href="#">Hampton</a></li>
+          <li><a href="#">Outer Banks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+          <li><a href="https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services" target="_blank">Book Online</a></li>
+          <li><a href="mailto:shinemyride757@gmail.com">Email Us</a></li>
+          <li><a href="https://smrdetailing.com/refund-policy" target="_blank">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Shine My Ride 757. All rights reserved.</p>
+      <p style="color:var(--gold)">4.9★ on Google · 200+ Reviews · 100% Satisfaction Guaranteed</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BOOK BUTTON -->
+<button class="float-btn" onclick="window.open('https://book.squareup.com/appointments/wh75rtw86875x0/location/LX06E1Q8R55V6/services','_blank')">Book Now →</button>
+
+<script>
+  // ─── PAGE ROUTING ────────────────────────────────────────────────
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const el = document.getElementById('nav-' + id);
+    if (el) el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeMenu();
+  }
+
+  function scrollTo(hash) {
+    setTimeout(() => {
+      const el = document.querySelector(hash);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  }
+
+  // ─── MOBILE MENU ─────────────────────────────────────────────────
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('navLinks').classList.toggle('open', menuOpen);
+    document.getElementById('navCta').classList.toggle('open', menuOpen);
+  }
+  function closeMenu() {
+    menuOpen = false;
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('navCta').classList.remove('open');
+  }
+
+  // ─── PRICING TABS ────────────────────────────────────────────────
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pricing-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  // ─── CONTACT FORM ─────────────────────────────────────────────────
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) {
+      alert('Please fill in your name and email address.');
+      return;
+    }
+    document.querySelectorAll('#contactFormWrap > *:not(#formSuccess)').forEach(el => el.style.display = 'none');
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
